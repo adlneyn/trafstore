@@ -532,7 +532,7 @@
             }
         }
 
-        function orderViaWA(item, type) {
+        function orderViaWA(item, type, price = '') {
             let waNumber = "6285167971251"; // Nomor utama untuk Nokos, Hiring
             if (type === 'Jaseb LPM' || type === 'Jaseb LPFP' || type === 'Editing' || type === 'Wording' || type === 'Setup Acc') {
                 waNumber = "6285167971251"; // Nomor kasir baru
@@ -541,55 +541,53 @@
             let textTemplate = "";
 
             if (type === 'Jaseb LPM' || type === 'Jaseb LPFP') {
-                textTemplate = `Misi min mau mesen *${item}*
+                // Format baru Jaseb LPM & LPFP dengan item otomatis terisi
+                textTemplate = `🧸:ㅤpermisiㅤmin,ㅤmesenㅤdong
+‎ㅤ╰   format  lpmㅤ& ㅤlpfp  ⊆⊇
+ !mesen.      item     ₍   ${item}  ₎    𝑜𝑓
 
-FORMAT JASA SEBAR LPM/LPFP
-[PASTIKAN MEMESAN DI JAM KERJA [09.00 - 23.00 WIB]]
+.ᚖ⃘ᚖ nama list : 
+.ᚖ⃘ᚖ nomor wa : 
+.ᚖ⃘ᚖ sebar hari : 
+.ᚖ⃘ᚖ sebar sesi : 
+.ᚖ⃘ᚖ tipe waktu : 
+.ᚖ⃘ᚖ fee tambahan : 
+.ᚖ⃘ᚖ tanggal : 
+.ᚖ⃘ᚖ waktu mulai : 
+.ᚖ⃘ᚖ jenis ss : 
+.ᚖ⃘ᚖ sesi sebar : 
+> sesi 1 › 09.00 - 23.00
+> sesi 1 › 09.00 - 23.00
+> sesi 1 › 09.00 - 23.00
+tambah kalau lebih dari 1
 
-⸙ ꯭ ꯭ ꯭✦    Nama Pemesanan   ─   
-⸙ ꯭ ꯭ ꯭✦    Nomor   ─   08 (wajib diisi)
-⸙ ꯭ ꯭ ꯭✦    Banyak   ─   ${item}
-⸙ ꯭ ꯭ ꯭✦    Hari   ─   1/2/3/4/5/6/7 Day
-⸙ ꯭ ꯭ ꯭✦    Sebar   ─   1×/2×/3×
-> Sesi 01: 09.00 - 00.00 WIB
-> Sesi 02 : 00.00 - 00.00 WIB
-> Sesi 03 : 00.00 - 23.00 WIB
-> n. ISI JIKA MEMAKAI SESI, WAJIB DI JAM KERJA
-⸙ ꯭ ꯭ ꯭✦    Fee+   ─   Tidak/Foto/Video/Store/1821+
-⸙ ꯭ ꯭ ꯭✦    Waktu   ─   Inrush/Tidak
-⸙ ꯭ ꯭ ꯭✦    Screenshot   ─   Panjang/Pendek
-
-LANGSUNG KIRIM LIST MU
-Inrush: +100
-Store: +100
-1821+: +100
-Bervideo: +50
-Berfoto: +25
-
-Jika dalam 1 jam tidak dibalas, harap chat kembali, terima kasih.
-Kontak pengaduan: 085167971251.`;
+‎ㅤ  𝖼.  jangan   pay  dulu   “
+ ±  *tunggu jawaban admin ya*  ᠃ᚖ⃘ᚖ
+‎ㅤⓘ  kirim bukti ft mu dengan jelas`;
             } else if (type === 'Editing' || type === 'Wording' || type === 'Setup Acc') {
-                textTemplate = `Misi min mau mesen *${item}*
+                // Format baru Editing & Wording dengan item serta harga otomatis terisi
+                const formattedPrice = price ? price.toLowerCase() : 'rp00.000';
+                textTemplate = `🧸:ㅤpermisiㅤmin,ㅤmesenㅤdong
+‎ㅤ╰   format  editingㅤ& ㅤwording  ⊆⊇
+ !mesen.      nama     ₍   ${item}  ₎    𝑜𝑓
 
-        
-FORMAT EDITING DAN WORDING
-[ISI DENGAN DETAIL DAN JELAS]
+.ᚖ⃘ᚖ nama pemesan : 
+.ᚖ⃘ᚖ nomor wa : 
+.ᚖ⃘ᚖ jumlah pesanan : 
+.ᚖ⃘ᚖ tipe waktu : 
+.ᚖ⃘ᚖ inspirasi : 
+> wajib jika inrush
+.ᚖ⃘ᚖ full muse + name : 
+.ᚖ⃘ᚖ theme wored : 
+.ᚖ⃘ᚖ ukuran edit : 
+.ᚖ⃘ᚖ ukuran word : 
+.ᚖ⃘ᚖ req tambahan : 
 
-⸙ ꯭ ꯭ ꯭✦    Nama Pemesanan   ─   
-⸙ ꯭ ꯭ ꯭✦    Nomor   ─   08 (wajib)
-⸙ ꯭ ꯭ ꯭✦    Pesanan   ─   ${item}
-⸙ ꯭ ꯭ ꯭✦    Jumlah   ─   
-⸙ ꯭ ꯭ ꯭✦    Insrush   ─    Ya/Tidak
-⸙ ꯭ ꯭ ꯭✦    Refrensi   ─   
-> wajib untuk yang inrush
-⸙ ꯭ ꯭ ꯭✦    Muse + Name   ─   
-⸙ ꯭ ꯭ ꯭✦    Theme  ─   
-⸙ ꯭ ꯭ ꯭✦    Ukuran  ─   
-⸙ ꯭ ꯭ ꯭✦    Ukuran Wording  ─   Short/Medium/Long
-⸙ ꯭ ꯭ ꯭✦    Req++  ─   
+₍   ${formattedPrice}  ₎
 
-Jika dalam 1 jam tidak dibalas, harap chat kembali, terima kasih.
-Kontak pengaduan: 085167971251.`;
+‎ㅤ  𝖼.  jangan   pay  dulu   “
+ ±  *tunggu jawaban admin ya*  ᠃ᚖ⃘ᚖ
+‎ㅤⓘ  kirim bukti ft mu dengan jelas`;
             } else if (type === 'Lainnya' || type === 'Nokos' || type === 'Sewa Bot' || type === 'Apprem') {
                 textTemplate = `Misi min, mau mesen *${item}* ada min?`;
             }
@@ -632,11 +630,17 @@ Kontak pengaduan: 085167971251.`;
 
             // 1. JASEB LPM
             const lpmPrices = {50:80, 100:130, 150:180, 200:230, 250:280, 300:330, 350:380, 400:430, 450:480, 500:530, 550:580, 600:630, 650:680, 700:730, 750:780, 800:830, 850:880, 900:930, 950:980, 1000:1030};
-            document.getElementById('grid-lpm').innerHTML = Object.entries(lpmPrices).map(([num, price]) => renderCard(`${num} LPM`, `Rp${price.toLocaleString('id-ID')}`, `orderViaWA('${num} LPM', 'Jaseb LPM')`)).join('');
+            document.getElementById('grid-lpm').innerHTML = Object.entries(lpmPrices).map(([num, price]) => {
+                const formattedPrice = `Rp${price.toLocaleString('id-ID')}`;
+                return renderCard(`${num} LPM`, formattedPrice, `orderViaWA('${num} LPM', 'Jaseb LPM', '${formattedPrice}')`);
+            }).join('');
 
             // 2. JASEB LPFP
             const lpfpPrices = {50:100, 100:200, 150:350, 200:400, 250:500, 300:600, 350:700, 400:800, 450:900, 500:1000, 550:1100, 600:1200, 650:1300, 700:1400, 750:1500, 800:1600, 850:1700, 900:1800, 950:1900, 1000:2000};
-            document.getElementById('grid-lpfp').innerHTML = Object.entries(lpfpPrices).map(([num, price]) => renderCard(`${num} LPFP`, `Rp${price.toLocaleString('id-ID')}`, `orderViaWA('${num} LPFP', 'Jaseb LPFP')`)).join('');
+            document.getElementById('grid-lpfp').innerHTML = Object.entries(lpfpPrices).map(([num, price]) => {
+                const formattedPrice = `Rp${price.toLocaleString('id-ID')}`;
+                return renderCard(`${num} LPFP`, formattedPrice, `orderViaWA('${num} LPFP', 'Jaseb LPFP', '${formattedPrice}')`);
+            }).join('');
 
             // 3. EDITING
             const renderGroupedCards = (groups) => {
@@ -644,7 +648,7 @@ Kontak pengaduan: 085167971251.`;
                 groups.forEach(g => {
                     html += renderSubHeader(g.header);
                     g.items.forEach(i => {
-                        html += renderCard(i.n, i.p, `orderViaWA('${g.header.replace(/[-]/g, '').trim()} — ${i.n}', 'Editing')`);
+                        html += renderCard(i.n, i.p, `orderViaWA('${g.header.replace(/[-]/g, '').trim()} — ${i.n}', 'Editing', '${i.p}')`);
                     });
                 });
                 return html;
@@ -659,9 +663,6 @@ Kontak pengaduan: 085167971251.`;
                 { header: "- LOVEBOARD DECO SIMPLE + HEADER", items: [{n: "3 SLIDE", p: "Rp10.000"}, {n: "6 SLIDE", p: "Rp14.000"}] },
                 { header: "- LOVEBOARD DECO MEDIUM + HEADER", items: [{n: "3 SLIDE", p: "Rp14.000"}, {n: "6 SLIDE", p: "Rp18.000"}] },
                 { header: "- LOVEBOARD DECO FULL + HEADER", items: [{n: "3 SLIDE", p: "Rp18.000"}, {n: "6 SLIDE", p: "Rp22.000"}] },
-                { header: "- LOVEBOARD DESIGN SIMPLE + HEADER", items: [{n: "3 SLIDE", p: "Rp14.000"}, {n: "6 SLIDE", p: "Rp18.000"}] },
-                { header: "- LOVEBOARD DESIGN MEDIUM + HEADER", items: [{n: "3 SLIDE", p: "Rp18.000"}, {n: "6 SLIDE", p: "Rp22.000"}] },
-                { header: "- LOVEBOARD DESIGN FULL + HEADER", items: [{n: "3 SLIDE", p: "Rp22.000"}, {n: "6 SLIDE", p: "Rp27.000"}] }
             ];
 
             const editRandomGroups = [
@@ -729,7 +730,7 @@ Kontak pengaduan: 085167971251.`;
             wordingGroups.forEach(g => {
                 wordingHtml += renderSubHeader(g.header);
                 g.items.forEach(i => {
-                    wordingHtml += renderCard(i.n, i.p, `orderViaWA('${g.header.replace(/[—]/g, '').trim()} — ${i.n}', 'Wording')`);
+                    wordingHtml += renderCard(i.n, i.p, `orderViaWA('${g.header.replace(/[—]/g, '').trim()} — ${i.n}', 'Wording', '${i.p}')`);
                 });
             });
             document.getElementById('grid-wording').innerHTML = wordingHtml;
@@ -747,7 +748,7 @@ Kontak pengaduan: 085167971251.`;
                 {n: "MEDIUM", p: "RP12.000"},
                 {n: "LONG", p: "RP15.000"}
             ];
-            document.getElementById('grid-setup-paketa').innerHTML = setupPaketa.map(i => renderCard(i.n, i.p, `orderViaWA('Setup Paket A (${i.n})', 'Setup Acc')`)).join('');
+            document.getElementById('grid-setup-paketa').innerHTML = setupPaketa.map(i => renderCard(i.n, i.p, `orderViaWA('Setup Paket A (${i.n})', 'Setup Acc', '${i.p}')`)).join('');
             document.getElementById('note-paketa').innerHTML = `<strong>ISI:</strong> BIO, DISPLAY NAME, LOCATION<br><strong>ADD-ON DECO:</strong> DECO 3 SLIDE (+RP6.000) | DECO 6 SLIDE (+RP7.000)`;
 
             const setupPaketb = [
@@ -755,7 +756,7 @@ Kontak pengaduan: 085167971251.`;
                 {n: "MEDIUM", p: "RP14.000"},
                 {n: "LONG", p: "RP17.000"}
             ];
-            document.getElementById('grid-setup-paketb').innerHTML = setupPaketb.map(i => renderCard(i.n, i.p, `orderViaWA('Setup Paket B (${i.n})', 'Setup Acc')`)).join('');
+            document.getElementById('grid-setup-paketb').innerHTML = setupPaketb.map(i => renderCard(i.n, i.p, `orderViaWA('Setup Paket B (${i.n})', 'Setup Acc', '${i.p}')`)).join('');
             document.getElementById('note-paketb').innerHTML = `<strong>ISI:</strong> BIO, DISPLAY NAME, LOCATION, TITLE KATALOG<br><strong>ADD-ON DECO:</strong> DECO 3 SLIDE (+RP6.000) | DECO 6 SLIDE (+RP7.000)`;
 
             const setupPaketc = [
@@ -763,7 +764,7 @@ Kontak pengaduan: 085167971251.`;
                 {n: "MEDIUM", p: "RP18.000"},
                 {n: "LONG", p: "RP21.000"}
             ];
-            document.getElementById('grid-setup-paketc').innerHTML = setupPaketc.map(i => renderCard(i.n, i.p, `orderViaWA('Setup Paket C (${i.n})', 'Setup Acc')`)).join('');
+            document.getElementById('grid-setup-paketc').innerHTML = setupPaketc.map(i => renderCard(i.n, i.p, `orderViaWA('Setup Paket C (${i.n})', 'Setup Acc', '${i.p}')`)).join('');
             document.getElementById('note-paketc').innerHTML = `<strong>ISI:</strong> BIO, DISPLAY NAME, LOCATION, FAKE IG, TITLE KATALOG<br><strong>ADD-ON DECO:</strong> DECO 3 SLIDE (+RP6.000) | DECO 6 SLIDE (+RP7.000)`;
 
             const setupBirthday = [
@@ -771,7 +772,7 @@ Kontak pengaduan: 085167971251.`;
                 {n: "MEDIUM", p: "RP15.000"},
                 {n: "LONG", p: "RP18.000"}
             ];
-            document.getElementById('grid-setup-birthday').innerHTML = setupBirthday.map(i => renderCard(i.n, i.p, `orderViaWA('Birthday Pack (${i.n})', 'Setup Acc')`)).join('');
+            document.getElementById('grid-setup-birthday').innerHTML = setupBirthday.map(i => renderCard(i.n, i.p, `orderViaWA('Birthday Pack (${i.n})', 'Setup Acc', '${i.p}')`)).join('');
             document.getElementById('note-birthday').innerHTML = `<strong>ISI:</strong> TWIBBON BIRTHDAY, STIKER BIRTHDAY, WORDING BIRTHDAY`;
 
             document.getElementById('setup-general-notes').innerHTML = `
@@ -791,7 +792,7 @@ Kontak pengaduan: 085167971251.`;
                 {n: "NOKOS TOKOPEDIA", p: "Rp2.500"},
                 {n: "NOKOS GOJEK", p: "Rp2.300"}
             ];
-            document.getElementById('grid-nokos').innerHTML = nokosData.map(i => renderCard(i.n, i.p, `orderViaWA('${i.n}', 'Nokos')`)).join('');
+            document.getElementById('grid-nokos').innerHTML = nokosData.map(i => renderCard(i.n, i.p, `orderViaWA('${i.n}', 'Nokos', '${i.p}')`)).join('');
 
             // 7. SEWA BOT
             const sewaBotReguler = [
@@ -802,7 +803,7 @@ Kontak pengaduan: 085167971251.`;
                 {n: "6 BULAN", p: "Rp18.000"},
                 {n: "PERMANEN", p: "Rp25.000"}
             ];
-            document.getElementById('grid-sewabot-reguler').innerHTML = sewaBotReguler.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot')`)).join('');
+            document.getElementById('grid-sewabot-reguler').innerHTML = sewaBotReguler.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot', '${i.p}')`)).join('');
 
             const sewaBotPrem = [
                 {n: "1 HARI + PREM", p: "Rp1.500"},
@@ -812,7 +813,7 @@ Kontak pengaduan: 085167971251.`;
                 {n: "6 BULAN + PREM", p: "Rp21.000"},
                 {n: "PERMANEN + PREM", p: "Rp28.000"}
             ];
-            document.getElementById('grid-sewabot-prem').innerHTML = sewaBotPrem.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot')`)).join('');
+            document.getElementById('grid-sewabot-prem').innerHTML = sewaBotPrem.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot', '${i.p}')`)).join('');
 
             // 8. APPREM
             const appremGroups = [
@@ -850,7 +851,7 @@ Kontak pengaduan: 085167971251.`;
             appremGroups.forEach(g => {
                 appremHtml += renderSubHeader(g.header);
                 g.items.forEach(i => {
-                    appremHtml += renderCard(i.n, i.p, `orderViaWA('${g.header} — ${i.n}', 'Apprem')`);
+                    appremHtml += renderCard(i.n, i.p, `orderViaWA('${g.header} — ${i.n}', 'Apprem', '${i.p}')`);
                 });
             });
             document.getElementById('grid-apprem').innerHTML = appremHtml;
