@@ -226,6 +226,14 @@
                             <button onclick="switchPage('nokos')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition">Nokos</button>
                             <button onclick="switchPage('sewa-bot')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition">Sewa Bot</button>
                             <button onclick="switchPage('apprem')" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-600/30 transition">Apprem</button>
+                            <button onclick="openJasebFormatTab()" class="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs shadow-lg shadow-indigo-500/25 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-calculator"></i>
+                                <span>Format Jaseb</span>
+                            </button>
+                            <button onclick="openWoredFormatTab()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs shadow-lg shadow-purple-600/25 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-pen-to-square"></i>
+                                <span>Format Wored</span>
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -293,104 +301,304 @@
             </div>
         </section>
 
-        <!-- 3. JASEB (LPM & LPFP) -->
-        <section id="page-jaseb" class="page-content hidden space-y-8 w-full">
-            <div class="flex items-center space-x-3 border-l-4 border-blue-600 pl-3">
+        <!-- 3. JASEB (LPM & LPFP + FORMAT KALKULATOR) -->
+        <section id="page-jaseb" class="page-content hidden space-y-6 w-full">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-l-4 border-blue-600 pl-3">
                 <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">JASEB PRICELIST</h2>
-            </div>
-            <div class="space-y-2">
-                <p class="text-xs text-blue-700 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">ℹ️ Note: berlaku hingga 3 kelipatan dan 7 hari penyebaran</p>
-                <p class="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 p-3 rounded-xl">👆 Note: Tap menu untuk mendapatkan format</p>
-            </div>
-            
-            <div class="space-y-6">
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— JASEB LPM —</h3>
-                    <div id="grid-lpm" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 border border-slate-300/60 shadow-inner">
+                    <button type="button" id="jaseb-tab-pricelist" onclick="switchJasebSubTab('pricelist')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm transition-all">Pricelist</button>
+                    <button type="button" id="jaseb-tab-format" onclick="switchJasebSubTab('format')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-calculator"></i>
+                        <span>Format & Kalkulator</span>
+                    </button>
                 </div>
+            </div>
 
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— JASEB LPFP —</h3>
-                    <div id="grid-lpfp" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+            <!-- SUB-TAB: PRICELIST -->
+            <div id="jaseb-content-pricelist" class="space-y-6">
+                <div class="space-y-2">
+                    <p class="text-xs text-blue-700 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">ℹ️ Note: berlaku hingga 3 kelipatan dan 7 hari penyebaran</p>
+                    <p class="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 p-3 rounded-xl">👆 Note: Tap menu untuk mendapatkan format atau hitung otomatis di tab <strong>Format & Kalkulator</strong> di atas</p>
+                </div>
+                
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— JASEB LPM —</h3>
+                        <div id="grid-lpm" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— JASEB LPFP —</h3>
+                        <div id="grid-lpfp" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUB-TAB: FORMAT & KALKULATOR -->
+            <div id="jaseb-content-format" class="hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- KIRI: KALKULATOR -->
+                    <div class="lg:col-span-7 bg-white/95 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-5">
+                        <div class="flex items-center gap-2.5 border-b border-slate-100 pb-3.5">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base">
+                                <i class="fa-solid fa-calculator"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Kalkulator Tarif Harga Tebar</h3>
+                                <p class="text-[11px] text-slate-500">Hitung total otomatis & buat format pesanan siap kirim</p>
+                            </div>
+                        </div>
+
+                        <!-- Mode / Jenis Tarif -->
+                        <div class="space-y-2">
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider">Mode / Jenis Tarif</label>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" id="btn-mode-lpm" onclick="setCalcMode('LPM')" class="py-3 px-4 rounded-2xl font-extrabold text-sm bg-indigo-600 text-white shadow-sm transition-all">LPM</button>
+                                <button type="button" id="btn-mode-lpfp" onclick="setCalcMode('LPFP')" class="py-3 px-4 rounded-2xl font-extrabold text-sm bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">LPFP</button>
+                            </div>
+                        </div>
+
+                        <!-- Data Pemesanan -->
+                        <div class="space-y-3 pt-1 border-t border-slate-100">
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider">Data Pemesanan</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Nama List</label>
+                                    <input type="text" id="calc-nama" oninput="updateFormatCalculator()" placeholder="Contoh: Trafalgar Store" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Nomor WA</label>
+                                    <input type="text" id="calc-nomor" oninput="updateFormatCalculator()" placeholder="08xxxxxxxxxx" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-indigo-500">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Tanggal</label>
+                                    <input type="text" id="calc-tanggal" oninput="updateFormatCalculator()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-indigo-500">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Waktu Mulai</label>
+                                    <select id="calc-mulai" onchange="updateFormatCalculator()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-indigo-500">
+                                        <option value="Hari Ini">Hari Ini</option>
+                                        <option value="Besok">Besok</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-slate-500 mb-1">Jenis SS</label>
+                                    <select id="calc-jenis-ss" onchange="updateFormatCalculator()" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:border-indigo-500">
+                                        <option value="Pendek">Pendek</option>
+                                        <option value="Panjang">Panjang</option>
+                                        <option value="Record">Record (+100)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-500 mb-1">Jumlah</label>
+                                <input type="number" id="calc-jumlah" value="10" min="10" max="1000" step="10" oninput="updateFormatCalculator()" onblur="clampJumlahInput()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-extrabold text-slate-800 focus:outline-none focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <!-- Frekuensi Sebar / Hari -->
+                        <div class="space-y-2.5 pt-1 border-t border-slate-100">
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider">Frekuensi Sebar / Hari</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button type="button" data-sesi="1" onclick="setCalcSesi(1)" class="calc-sesi-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 text-white shadow-sm transition-all">1× Sebar</button>
+                                <button type="button" data-sesi="2" onclick="setCalcSesi(2)" class="calc-sesi-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">2× Sebar</button>
+                                <button type="button" data-sesi="3" onclick="setCalcSesi(3)" class="calc-sesi-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">3× Sebar</button>
+                            </div>
+
+                            <!-- Jam Mulai & Jam Selesai per Sesi -->
+                            <div class="space-y-2 pt-1">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[11px] font-bold text-slate-500">Jam Mulai &amp; Jam Selesai (09.00 - 23.00)</span>
+                                    <span id="sesi-count-badge" class="text-[11px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">1 Sesi</span>
+                                </div>
+                                <div id="sesi-inputs-container" class="space-y-2"></div>
+                                <p id="calc-sesi-warning" class="hidden text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2.5 py-1.5 rounded-lg">⚠️ Jam kerja store adalah 09.00 - 23.00 WIB, otomatis disesuaikan.</p>
+                            </div>
+                        </div>
+
+                        <!-- Durasi (Hari) -->
+                        <div class="space-y-2 pt-1 border-t border-slate-100">
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider">Durasi (Hari)</label>
+                            <div class="grid grid-cols-7 gap-1.5">
+                                <button type="button" data-hari="1" onclick="setCalcHari(1)" class="calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-indigo-600 text-white shadow-sm transition-all">1 H</button>
+                                <button type="button" data-hari="2" onclick="setCalcHari(2)" class="calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">2 H</button>
+                                <button type="button" data-hari="3" onclick="setCalcHari(3)" class="calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">3 H</button>
+                                <button type="button" data-hari="4" onclick="setCalcHari(4)" class="calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">4 H</button>
+                                <button type="button" data-hari="5" onclick="setCalcHari(5)" class="calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">5 H</button>
+                                <button type="button" data-hari="6" onclick="setCalcHari(6)" class="calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">6 H</button>
+                                <button type="button" data-hari="7" onclick="setCalcHari(7)" class="calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all">7 H</button>
+                            </div>
+                        </div>
+
+                        <!-- Fitur Tambahan (Add-on) -->
+                        <div class="space-y-2 pt-1 border-t border-slate-100">
+                            <label class="block text-xs font-extrabold text-slate-700 uppercase tracking-wider">Fitur Tambahan (Add-on)</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-indigo-400 transition">
+                                    <span class="text-xs font-bold text-slate-700">Inrush <span class="text-[10px] text-indigo-600">+100</span></span>
+                                    <input type="checkbox" id="addon-inrush" onchange="updateFormatCalculator()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-indigo-400 transition">
+                                    <span class="text-xs font-bold text-slate-700">Store <span class="text-[10px] text-indigo-600">+100</span></span>
+                                    <input type="checkbox" id="addon-store" onchange="updateFormatCalculator()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-indigo-400 transition">
+                                    <span class="text-xs font-bold text-slate-700">1821+ <span class="text-[10px] text-indigo-600">+100</span></span>
+                                    <input type="checkbox" id="addon-fee1821" onchange="updateFormatCalculator()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-indigo-400 transition">
+                                    <span class="text-xs font-bold text-slate-700">Berfoto <span class="text-[10px] text-indigo-600">+25</span></span>
+                                    <input type="checkbox" id="addon-berfoto" onchange="updateFormatCalculator()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                </label>
+                                <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-indigo-400 transition">
+                                    <span class="text-xs font-bold text-slate-700">Bervideo <span class="text-[10px] text-indigo-600">+50</span></span>
+                                    <input type="checkbox" id="addon-bervideo" onchange="updateFormatCalculator()" class="rounded text-indigo-600 focus:ring-indigo-500">
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Estimasi Harga Total -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 text-white shadow-lg shadow-indigo-500/20 flex items-center justify-between">
+                            <div>
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Estimasi Harga Total</p>
+                                <p id="calc-summary" class="text-xs text-indigo-200 mt-0.5">LPM | 1× Sebar | 10 Grup | 1 Hari</p>
+                            </div>
+                            <div id="calc-total" class="text-xl sm:text-2xl font-black tracking-tight">Rp 40</div>
+                        </div>
+                    </div>
+
+                    <!-- KANAN: PREVIEW FORMAT PESANAN -->
+                    <div class="lg:col-span-5 bg-white/95 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4 lg:sticky lg:top-36">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-file-lines text-indigo-600"></i>
+                                <span>Preview Format Pesanan</span>
+                            </h3>
+                            <span id="copy-feedback" class="hidden text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">✓ Tersalin!</span>
+                        </div>
+                        <textarea id="format-output" rows="19" readonly class="w-full p-4 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed border border-slate-800 focus:outline-none resize-none"></textarea>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" onclick="copyGeneratedFormat()" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin Format</span>
+                            </button>
+                            <button type="button" onclick="sendGeneratedFormatWA()" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-sm"></i>
+                                <span>Kirim ke Admin</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
 
         <!-- 5. EDITING -->
         <section id="page-editing" class="page-content hidden space-y-6 w-full">
-            <div class="flex items-center space-x-3 border-l-4 border-blue-600 pl-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-l-4 border-blue-600 pl-3">
                 <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">EDITING MENU</h2>
-            </div>
-            <div class="space-y-2">
-                <p class="text-xs text-blue-700 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">ℹ️ pastikan format mu di isi dengan detail</p>
-                <p class="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 p-3 rounded-xl">👆 Note: Tap menu untuk mendapatkan format</p>
-            </div>
-            <div class="space-y-6">
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— EDITING ACCOUNT —</h3>
-                    <div id="grid-edit-account" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                </div>
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— EDITING RANDOM —</h3>
-                    <div id="grid-edit-random" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                </div>
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— EDITING COUPLE —</h3>
-                    <div id="grid-edit-couple" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                </div>
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— EDITING GROUP —</h3>
-                    <div id="grid-edit-group" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 border border-slate-300/60 shadow-inner">
+                    <button type="button" id="editing-tab-pricelist" onclick="switchEwsSubTab('editing', 'pricelist')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm transition-all">Pricelist</button>
+                    <button type="button" id="editing-tab-format" onclick="switchEwsSubTab('editing', 'format')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Format Pesanan</span>
+                    </button>
                 </div>
             </div>
-            <div id="editing-general-notes" class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-1.5 text-xs text-blue-900 font-medium"></div>
+            <div id="editing-content-pricelist" class="space-y-6">
+                <div class="space-y-2">
+                    <p class="text-xs text-blue-700 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">ℹ️ pastikan format mu di isi dengan detail</p>
+                    <p class="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 p-3 rounded-xl">👆 Note: Tap menu untuk mendapatkan format atau isi langsung di tab <strong>Format Pesanan</strong> di atas</p>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— EDITING ACCOUNT —</h3>
+                        <div id="grid-edit-account" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— EDITING RANDOM —</h3>
+                        <div id="grid-edit-random" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— EDITING COUPLE —</h3>
+                        <div id="grid-edit-couple" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">— EDITING GROUP —</h3>
+                        <div id="grid-edit-group" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                    </div>
+                </div>
+                <div id="editing-general-notes" class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-1.5 text-xs text-blue-900 font-medium"></div>
+            </div>
+            <div id="editing-content-format" class="hidden"></div>
         </section>
 
         <!-- 6. WORDING -->
         <section id="page-wording" class="page-content hidden space-y-6 w-full">
-            <div class="flex items-center space-x-3 border-l-4 border-blue-600 pl-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-l-4 border-blue-600 pl-3">
                 <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">WORDING MENU</h2>
+                <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 border border-slate-300/60 shadow-inner">
+                    <button type="button" id="wording-tab-pricelist" onclick="switchEwsSubTab('wording', 'pricelist')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm transition-all">Pricelist</button>
+                    <button type="button" id="wording-tab-format" onclick="switchEwsSubTab('wording', 'format')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Format Pesanan</span>
+                    </button>
+                </div>
             </div>
-            <div class="space-y-2">
-                <p class="text-xs text-blue-700 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">ℹ️ pastikan format mu di isi dengan detail</p>
-                <p class="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 p-3 rounded-xl">👆 Note: Tap menu untuk mendapatkan format</p>
+            <div id="wording-content-pricelist" class="space-y-6">
+                <div class="space-y-2">
+                    <p class="text-xs text-blue-700 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">ℹ️ pastikan format mu di isi dengan detail</p>
+                    <p class="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 p-3 rounded-xl">👆 Note: Tap menu untuk mendapatkan format atau isi langsung di tab <strong>Format Pesanan</strong> di atas</p>
+                </div>
+                <div id="grid-wording" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                <div id="wording-general-notes" class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-1.5 text-xs text-blue-900 font-medium"></div>
             </div>
-            <div id="grid-wording" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-            <div id="wording-general-notes" class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-1.5 text-xs text-blue-900 font-medium"></div>
+            <div id="wording-content-format" class="hidden"></div>
         </section>
 
         <!-- 7. SETUP ACC -->
         <section id="page-setup-acc" class="page-content hidden space-y-6 w-full">
-            <div class="flex items-center space-x-3 border-l-4 border-blue-600 pl-3">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-l-4 border-blue-600 pl-3">
                 <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">SETUP ACC MENU</h2>
-            </div>
-            <div class="space-y-2">
-                <p class="text-xs text-blue-700 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">ℹ️ pastikan format mu di isi dengan detail</p>
-                <p class="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 p-3 rounded-xl">👆 Note: Tap menu untuk mendapatkan format</p>
-            </div>
-            <div class="space-y-6">
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">✦ Setup Paket A</h3>
-                    <div id="grid-setup-paketa" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                    <div id="note-paketa" class="mt-2 p-3 bg-white/90 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium"></div>
-                </div>
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">✦ Setup Paket B</h3>
-                    <div id="grid-setup-paketb" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                    <div id="note-paketb" class="mt-2 p-3 bg-white/90 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium"></div>
-                </div>
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">✦ Setup Paket C</h3>
-                    <div id="grid-setup-paketc" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                    <div id="note-paketc" class="mt-2 p-3 bg-white/90 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium"></div>
-                </div>
-                <div>
-                    <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">✦ Birthday Pack</h3>
-                    <div id="grid-setup-birthday" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-                    <div id="note-birthday" class="mt-2 p-3 bg-white/90 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium"></div>
+                <div class="inline-flex p-1 rounded-2xl bg-slate-200/80 border border-slate-300/60 shadow-inner">
+                    <button type="button" id="setup-tab-pricelist" onclick="switchEwsSubTab('setup', 'pricelist')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm transition-all">Pricelist</button>
+                    <button type="button" id="setup-tab-format" onclick="switchEwsSubTab('setup', 'format')" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span>Format Pesanan</span>
+                    </button>
                 </div>
             </div>
-            <div id="setup-general-notes" class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-1.5 text-xs text-blue-900 font-medium"></div>
+            <div id="setup-content-pricelist" class="space-y-6">
+                <div class="space-y-2">
+                    <p class="text-xs text-blue-700 font-semibold bg-blue-50 border border-blue-200 p-3 rounded-xl">ℹ️ pastikan format mu di isi dengan detail</p>
+                    <p class="text-xs text-indigo-700 font-semibold bg-indigo-50 border border-indigo-200 p-3 rounded-xl">👆 Note: Tap menu untuk mendapatkan format atau isi langsung di tab <strong>Format Pesanan</strong> di atas</p>
+                </div>
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">✦ Setup Paket A</h3>
+                        <div id="grid-setup-paketa" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <div id="note-paketa" class="mt-2 p-3 bg-white/90 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">✦ Setup Paket B</h3>
+                        <div id="grid-setup-paketb" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <div id="note-paketb" class="mt-2 p-3 bg-white/90 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">✦ Setup Paket C</h3>
+                        <div id="grid-setup-paketc" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <div id="note-paketc" class="mt-2 p-3 bg-white/90 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium"></div>
+                    </div>
+                    <div>
+                        <h3 class="text-xs font-extrabold text-blue-700 tracking-wider uppercase mb-3 px-1">✦ Birthday Pack</h3>
+                        <div id="grid-setup-birthday" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <div id="note-birthday" class="mt-2 p-3 bg-white/90 border border-slate-200 rounded-xl text-xs text-slate-600 font-medium"></div>
+                    </div>
+                </div>
+                <div id="setup-general-notes" class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-2xl space-y-1.5 text-xs text-blue-900 font-medium"></div>
+            </div>
+            <div id="setup-content-format" class="hidden"></div>
         </section>
 
         <!-- 8. NOKOS -->
@@ -498,6 +706,10 @@
                 targetPage.classList.remove('hidden');
             }
 
+            if (pageId === 'jaseb' && typeof updateFormatCalculator === 'function') {
+                updateFormatCalculator();
+            }
+
             const desktopButtons = document.querySelectorAll('.nav-btn');
             desktopButtons.forEach(btn => {
                 btn.classList.remove('bg-blue-600', 'text-white', 'bg-amber-500');
@@ -507,7 +719,7 @@
             desktopButtons.forEach(btn => {
                 if (btn.getAttribute('onclick').includes(`'${pageId}'`)) {
                     btn.classList.remove('bg-slate-100', 'text-slate-700');
-                    if(pageId === 'hiring') {
+                    if (pageId === 'hiring') {
                         btn.classList.add('bg-amber-500', 'text-white');
                     } else {
                         btn.classList.add('bg-blue-600', 'text-white');
@@ -518,9 +730,513 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function switchJasebSubTab(tab) {
+            const pricelistContent = document.getElementById('jaseb-content-pricelist');
+            const formatContent = document.getElementById('jaseb-content-format');
+            const tabPricelist = document.getElementById('jaseb-tab-pricelist');
+            const tabFormat = document.getElementById('jaseb-tab-format');
+
+            if (tab === 'format') {
+                if (pricelistContent) pricelistContent.classList.add('hidden');
+                if (formatContent) formatContent.classList.remove('hidden');
+                if (tabFormat) tabFormat.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5";
+                if (tabPricelist) tabPricelist.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all";
+                if (typeof updateFormatCalculator === 'function') updateFormatCalculator();
+            } else {
+                if (formatContent) formatContent.classList.add('hidden');
+                if (pricelistContent) pricelistContent.classList.remove('hidden');
+                if (tabPricelist) tabPricelist.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm transition-all";
+                if (tabFormat) tabFormat.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5";
+            }
+        }
+
+        function openJasebFormatTab() {
+            switchPage('jaseb');
+            switchJasebSubTab('format');
+        }
+
+        function openWoredFormatTab() {
+            switchPage('editing');
+            switchEwsSubTab('editing', 'format');
+        }
+
+        // --- FORMAT MANDIRI EDITING, WORDING, SETUP ACC (TERKUNCI STRUKTURNYA) ---
+        function getEwsManualFormatHTML() {
+            return `
+                <div class="bg-white/95 backdrop-blur-sm p-5 sm:p-6 rounded-3xl border border-slate-200 shadow-md space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-pen-to-square text-indigo-600"></i>
+                                <span>Format Pesanan (Tulis Mandiri)</span>
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">Struktur format terkunci aman. Kamu bisa menambah, mengedit, atau menghapus isian di bagian garis putus-putus.</p>
+                        </div>
+                        <span id="ews-copy-feedback" class="hidden text-xs font-bold text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200">✓ Tersalin!</span>
+                    </div>
+
+                    <div id="ews-locked-form" class="w-full p-4 sm:p-5 rounded-2xl bg-slate-900 text-slate-100 font-mono text-xs leading-relaxed border border-slate-800 space-y-1.5 select-none">
+                        <div>📝:ㅤpermisiㅤmin,ㅤmesenㅤdong</div>
+                        <div>‎ㅤ╰   format  editingㅤ& ㅤwording  ⊆⊇</div>
+                        <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+                            <span>!mesen.</span>
+                            <span>₍</span>
+                            <input type="text" data-ews-field="header_item" placeholder="nama item." class="w-44 sm:w-64 px-2.5 py-0.5 rounded bg-slate-800/90 border border-indigo-500/40 text-indigo-200 placeholder-slate-500 focus:outline-none focus:border-indigo-400 select-text">
+                            <span>₎</span>
+                            <span>𝑜𝑓</span>
+                        </div>
+
+                        <div class="pt-3 space-y-1.5">
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ nama pemesan :</span>
+                                <input type="text" data-ews-field="nama_pemesan" placeholder="ketik di sini..." class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ nomor wa :</span>
+                                <input type="text" data-ews-field="nomor_wa" placeholder="08..." class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ jumlah pesanan :</span>
+                                <input type="text" data-ews-field="jumlah_pesanan" placeholder="contoh: 1 / 2..." class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ tipe waktu :</span>
+                                <input type="text" data-ews-field="tipe_waktu" placeholder="Normal / Inrush" class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ inspirasi :</span>
+                                <input type="text" data-ews-field="inspirasi" placeholder="link / keterangan..." class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="text-slate-400">&gt; wajib jika inrush</div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ full muse + name :</span>
+                                <input type="text" data-ews-field="muse_name" placeholder="ketik di sini..." class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ theme wored :</span>
+                                <input type="text" data-ews-field="theme_wored" placeholder="ketik di sini..." class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ ukuran edit :</span>
+                                <input type="text" data-ews-field="ukuran_edit" placeholder="Simple / Medium / Full / -" class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                <span class="whitespace-nowrap">.ᚖ⃘ᚖ ukuran word :</span>
+                                <input type="text" data-ews-field="ukuran_word" placeholder="Short / Medium / Long / -" class="flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                            </div>
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="whitespace-nowrap">.ᚖ⃘ᚖ req tambahan :</span>
+                                    <button type="button" onclick="addEwsExtraLine()" class="px-2 py-0.5 rounded bg-indigo-600/80 hover:bg-indigo-500 text-white text-[10px] font-bold transition">+ Tambah Baris</button>
+                                </div>
+                                <textarea data-ews-field="req_tambahan" rows="2" placeholder="tulis request tambahan (bisa enter untuk baris baru)..." class="w-full px-2.5 py-1.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none resize-y select-text"></textarea>
+                                <div id="ews-extra-lines" class="space-y-1.5"></div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 space-y-0.5 text-slate-300">
+                            <div>‎ㅤ  𝖼.  jangan   pay  dulu   “</div>
+                            <div> ±  *tunggu jawaban admin ya*  ᠃ᚖ⃘ᚖ</div>
+                            <div>‎ㅤⓘ  kirim bukti ft mu dengan jelas</div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <button type="button" onclick="resetEwsFormat()" class="w-full py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs border border-slate-200 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Reset Isian</span>
+                        </button>
+                        <button type="button" onclick="copyEwsFormat()" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-regular fa-copy"></i>
+                            <span>Salin Format</span>
+                        </button>
+                        <button type="button" onclick="sendEwsFormatWA()" class="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs shadow-sm transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-sm"></i>
+                            <span>Kirim ke Admin</span>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function addEwsExtraLine() {
+            const container = document.getElementById('ews-extra-lines');
+            if (!container) return;
+            const row = document.createElement('div');
+            row.className = "flex items-center gap-1.5 ews-extra-row";
+            row.innerHTML = `
+                <span class="text-indigo-400">›</span>
+                <input type="text" placeholder="tambah catatan / item lain..." class="ews-extra-input flex-1 min-w-0 px-2 py-0.5 rounded bg-slate-800/90 border border-slate-700 focus:border-indigo-400 text-white placeholder-slate-500 focus:outline-none select-text">
+                <button type="button" onclick="this.parentElement.remove()" title="Hapus baris ini" class="px-2 py-0.5 rounded bg-rose-600/80 hover:bg-rose-500 text-white text-[10px] font-bold">✕</button>
+            `;
+            container.appendChild(row);
+        }
+
+        function buildEwsFormatString() {
+            const form = document.getElementById('ews-locked-form');
+            if (!form) return '';
+            const getVal = (name, fallback = '') => {
+                const el = form.querySelector(`[data-ews-field="${name}"]`);
+                return el ? el.value.trim() : fallback;
+            };
+
+            const hItem = getVal('header_item') || 'nama item.';
+            const reqTambahan = getVal('req_tambahan');
+            const extraInputs = Array.from(form.querySelectorAll('.ews-extra-input'))
+                .map(inp => inp.value.trim())
+                .filter(Boolean);
+
+            let reqSection = reqTambahan;
+            if (extraInputs.length > 0) {
+                const extraJoined = extraInputs.map(line => `> ${line}`).join('\n');
+                reqSection = reqSection ? `${reqSection}\n${extraJoined}` : `\n${extraJoined}`;
+            }
+
+            return `📝:ㅤpermisiㅤmin,ㅤmesenㅤdong
+‎ㅤ╰   format  editingㅤ& ㅤwording  ⊆⊇
+ !mesen.      ₍   ${hItem}  ₎    𝑜𝑓
+
+.ᚖ⃘ᚖ nama pemesan : ${getVal('nama_pemesan')}
+.ᚖ⃘ᚖ nomor wa : ${getVal('nomor_wa')}
+.ᚖ⃘ᚖ jumlah pesanan : ${getVal('jumlah_pesanan')}
+.ᚖ⃘ᚖ tipe waktu : ${getVal('tipe_waktu')}
+.ᚖ⃘ᚖ inspirasi : ${getVal('inspirasi')}
+> wajib jika inrush
+.ᚖ⃘ᚖ full muse + name : ${getVal('muse_name')}
+.ᚖ⃘ᚖ theme wored : ${getVal('theme_wored')}
+.ᚖ⃘ᚖ ukuran edit : ${getVal('ukuran_edit')}
+.ᚖ⃘ᚖ ukuran word : ${getVal('ukuran_word')}
+.ᚖ⃘ᚖ req tambahan : ${reqSection}
+
+‎ㅤ  𝖼.  jangan   pay  dulu   “
+ ±  *tunggu jawaban admin ya*  ᠃ᚖ⃘ᚖ
+‎ㅤⓘ  kirim bukti ft mu dengan jelas`;
+        }
+
+        function switchEwsSubTab(cat, tab) {
+            const pricelistContent = document.getElementById(`${cat}-content-pricelist`);
+            const formatContent = document.getElementById(`${cat}-content-format`);
+            const tabPricelist = document.getElementById(`${cat}-tab-pricelist`);
+            const tabFormat = document.getElementById(`${cat}-tab-format`);
+
+            if (tab === 'format') {
+                ['editing', 'wording', 'setup'].forEach(c => {
+                    if (c !== cat) {
+                        const otherFormat = document.getElementById(`${c}-content-format`);
+                        if (otherFormat) otherFormat.innerHTML = '';
+                    }
+                });
+                if (pricelistContent) pricelistContent.classList.add('hidden');
+                if (formatContent) {
+                    formatContent.innerHTML = getEwsManualFormatHTML();
+                    formatContent.classList.remove('hidden');
+                }
+                if (tabFormat) tabFormat.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-sm transition-all flex items-center gap-1.5";
+                if (tabPricelist) tabPricelist.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all";
+            } else {
+                if (formatContent) formatContent.classList.add('hidden');
+                if (pricelistContent) pricelistContent.classList.remove('hidden');
+                if (tabPricelist) tabPricelist.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-sm transition-all";
+                if (tabFormat) tabFormat.className = "px-3.5 py-1.5 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition-all flex items-center gap-1.5";
+            }
+        }
+
+        function resetEwsFormat() {
+            const form = document.getElementById('ews-locked-form');
+            if (!form) return;
+            form.querySelectorAll('input, textarea').forEach(el => {
+                el.value = '';
+            });
+            const extraContainer = document.getElementById('ews-extra-lines');
+            if (extraContainer) extraContainer.innerHTML = '';
+        }
+
+        function copyEwsFormat() {
+            const text = buildEwsFormatString();
+            if (!text) return;
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            tempArea.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+
+            const feedback = document.getElementById('ews-copy-feedback');
+            if (feedback) {
+                feedback.classList.remove('hidden');
+                setTimeout(() => feedback.classList.add('hidden'), 2000);
+            }
+        }
+
+        function sendEwsFormatWA() {
+            const text = buildEwsFormatString();
+            if (!text) return;
+            const waNumber = "6285167971251";
+            const encodedText = encodeURIComponent(text);
+            window.open(`https://wa.me/${waNumber}?text=${encodedText}`, "_blank");
+        }
+
+        // --- KALKULATOR & FORMAT JASEB ---
+        let calcState = {
+            mode: 'LPM',
+            sesi: 1,
+            hari: 1,
+            sesiTimes: [
+                { start: '09.00', end: '23.00' },
+                { start: '13.00', end: '23.00' },
+                { start: '18.00', end: '23.00' }
+            ]
+        };
+
+        function getTodayFormatted() {
+            const now = new Date();
+            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+            const wib = new Date(utc + (3600000 * 7));
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            return `${wib.getDate()} ${months[wib.getMonth()]} ${wib.getFullYear()}`;
+        }
+
+        function setCalcMode(mode) {
+            calcState.mode = mode;
+            const btnLpm = document.getElementById('btn-mode-lpm');
+            const btnLpfp = document.getElementById('btn-mode-lpfp');
+            if (btnLpm && btnLpfp) {
+                if (mode === 'LPM') {
+                    btnLpm.className = "py-3 px-4 rounded-2xl font-extrabold text-sm bg-indigo-600 text-white shadow-sm transition-all";
+                    btnLpfp.className = "py-3 px-4 rounded-2xl font-extrabold text-sm bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all";
+                } else {
+                    btnLpfp.className = "py-3 px-4 rounded-2xl font-extrabold text-sm bg-indigo-600 text-white shadow-sm transition-all";
+                    btnLpm.className = "py-3 px-4 rounded-2xl font-extrabold text-sm bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all";
+                }
+            }
+            updateFormatCalculator();
+        }
+
+        function setCalcSesi(sesi) {
+            calcState.sesi = sesi;
+            document.querySelectorAll('.calc-sesi-btn').forEach(btn => {
+                const val = parseInt(btn.dataset.sesi, 10);
+                if (val === sesi) {
+                    btn.className = "calc-sesi-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "calc-sesi-btn py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all";
+                }
+            });
+            const badge = document.getElementById('sesi-count-badge');
+            if (badge) badge.innerText = `${sesi} Sesi`;
+            renderSesiInputs();
+            updateFormatCalculator();
+        }
+
+        function setCalcHari(hari) {
+            calcState.hari = hari;
+            document.querySelectorAll('.calc-hari-btn').forEach(btn => {
+                const val = parseInt(btn.dataset.hari, 10);
+                if (val === hari) {
+                    btn.className = "calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-indigo-600 text-white shadow-sm transition-all";
+                } else {
+                    btn.className = "calc-hari-btn py-2.5 rounded-xl font-bold text-xs bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70 transition-all";
+                }
+            });
+            updateFormatCalculator();
+        }
+
+        function normalizeWorkHour(rawStr, fallback) {
+            if (!rawStr) return { val: fallback, clamped: false };
+            const cleaned = rawStr.trim().replace(':', '.');
+            const match = cleaned.match(/^(\d{1,2})(?:\.(\d{1,2}))?$/);
+            if (!match) return { val: rawStr.trim(), clamped: false };
+            let h = parseInt(match[1], 10);
+            let m = match[2] !== undefined ? parseInt(match[2].padEnd(2, '0').slice(0, 2), 10) : 0;
+            if (isNaN(h)) return { val: fallback, clamped: false };
+            if (isNaN(m) || m > 59) m = 0;
+
+            let clamped = false;
+            const totalMin = h * 60 + m;
+            if (totalMin < 9 * 60) {
+                h = 9;
+                m = 0;
+                clamped = true;
+            } else if (totalMin > 23 * 60) {
+                h = 23;
+                m = 0;
+                clamped = true;
+            }
+            return {
+                val: `${String(h).padStart(2, '0')}.${String(m).padStart(2, '0')}`,
+                clamped
+            };
+        }
+
+        function handleSesiTimeChange(idx, field, value, isBlur = false) {
+            if (!calcState.sesiTimes[idx]) {
+                calcState.sesiTimes[idx] = { start: '09.00', end: '23.00' };
+            }
+            if (isBlur) {
+                const fallback = field === 'start' ? '09.00' : '23.00';
+                const res = normalizeWorkHour(value, fallback);
+                calcState.sesiTimes[idx][field] = res.val;
+                const inputEl = document.getElementById(`sesi-${field}-${idx}`);
+                if (inputEl) inputEl.value = res.val;
+                const warnEl = document.getElementById('calc-sesi-warning');
+                if (warnEl) {
+                    if (res.clamped) {
+                        warnEl.classList.remove('hidden');
+                    } else {
+                        warnEl.classList.add('hidden');
+                    }
+                }
+            } else {
+                calcState.sesiTimes[idx][field] = value;
+            }
+            updateFormatCalculator();
+        }
+
+        function renderSesiInputs() {
+            const container = document.getElementById('sesi-inputs-container');
+            if (!container) return;
+            let html = '';
+            for (let i = 0; i < calcState.sesi; i++) {
+                const item = calcState.sesiTimes[i] || { start: '09.00', end: '23.00' };
+                html += `
+                    <div class="grid grid-cols-12 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+                        <span class="col-span-3 text-[11px] font-bold text-indigo-700">Sesi ${i + 1}</span>
+                        <div class="col-span-4">
+                            <input type="text" id="sesi-start-${i}" value="${item.start}" oninput="handleSesiTimeChange(${i}, 'start', this.value, false)" onblur="handleSesiTimeChange(${i}, 'start', this.value, true)" placeholder="09.00" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-center text-slate-800 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <span class="col-span-1 text-center text-xs font-bold text-slate-400">-</span>
+                        <div class="col-span-4">
+                            <input type="text" id="sesi-end-${i}" value="${item.end}" oninput="handleSesiTimeChange(${i}, 'end', this.value, false)" onblur="handleSesiTimeChange(${i}, 'end', this.value, true)" placeholder="23.00" class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-xs font-bold text-center text-slate-800 focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+                `;
+            }
+            container.innerHTML = html;
+        }
+
+        function clampJumlahInput() {
+            const el = document.getElementById('calc-jumlah');
+            if (!el) return;
+            let val = parseInt(el.value, 10);
+            if (isNaN(val) || val < 10) val = 10;
+            if (val > 1000) val = 1000;
+            el.value = val;
+            updateFormatCalculator();
+        }
+
+        function getBaseJasebPrice(mode, jumlah) {
+            if (mode === 'LPM') {
+                // 50 = 80, 100 = 130 (+50 per 50), 10 = 40
+                return 30 + jumlah;
+            } else {
+                // LPFP: 50 = 100, 100 = 200 (2 per grup)
+                if (jumlah === 150) return 350;
+                return jumlah * 2;
+            }
+        }
+
+        function updateFormatCalculator() {
+            const jumlahEl = document.getElementById('calc-jumlah');
+            let jumlah = jumlahEl ? parseInt(jumlahEl.value, 10) : 10;
+            if (isNaN(jumlah) || jumlah < 1) jumlah = 10;
+
+            const nama = (document.getElementById('calc-nama')?.value || '').trim();
+            const nomor = (document.getElementById('calc-nomor')?.value || '').trim();
+            const tanggal = (document.getElementById('calc-tanggal')?.value || '').trim();
+            const mulai = document.getElementById('calc-mulai')?.value || 'Hari Ini';
+            const jenisSs = document.getElementById('calc-jenis-ss')?.value || 'Pendek';
+
+            const inrush = document.getElementById('addon-inrush')?.checked || false;
+            const store = document.getElementById('addon-store')?.checked || false;
+            const berfoto = document.getElementById('addon-berfoto')?.checked || false;
+            const bervideo = document.getElementById('addon-bervideo')?.checked || false;
+            const fee1821 = document.getElementById('addon-fee1821')?.checked || false;
+
+            const basePrice = getBaseJasebPrice(calcState.mode, jumlah);
+            let perSebarAddon = 0;
+            const feeList = [];
+
+            if (store) { perSebarAddon += 100; feeList.push('Store (+100)'); }
+            if (berfoto) { perSebarAddon += 25; feeList.push('Foto (+25)'); }
+            if (bervideo) { perSebarAddon += 50; feeList.push('Video (+50)'); }
+            if (fee1821) { perSebarAddon += 100; feeList.push('1821+ (+100)'); }
+            if (jenisSs === 'Record') { perSebarAddon += 100; feeList.push('Record (+100)'); }
+
+            const oneTimeAddon = inrush ? 100 : 0;
+            const totalSebarCount = calcState.sesi * calcState.hari;
+            const totalPrice = ((basePrice + perSebarAddon) * totalSebarCount) + oneTimeAddon;
+
+            const totalEl = document.getElementById('calc-total');
+            if (totalEl) totalEl.innerText = `Rp ${totalPrice.toLocaleString('id-ID')}`;
+
+            const summaryEl = document.getElementById('calc-summary');
+            if (summaryEl) {
+                summaryEl.innerText = `${calcState.mode} | ${calcState.sesi}× Sebar | ${jumlah} Grup | ${calcState.hari} Hari`;
+            }
+
+            const sesiLines = [];
+            for (let i = 0; i < calcState.sesi; i++) {
+                const t = calcState.sesiTimes[i] || { start: '09.00', end: '23.00' };
+                sesiLines.push(`> sesi ${i + 1} › ${t.start || '09.00'} - ${t.end || '23.00'}`);
+            }
+
+            const modeLower = calcState.mode.toLowerCase();
+            const tipeWaktuText = inrush ? 'Inrush (+100)' : 'Normal';
+            const feeTambahanText = feeList.length > 0 ? feeList.join(', ') : 'Tidak';
+            const formattedTotal = `rp${totalPrice.toLocaleString('id-ID')}`;
+
+            const outputEl = document.getElementById('format-output');
+            if (outputEl) {
+                outputEl.value = `📝:ㅤpermisiㅤmin,ㅤmesenㅤdong
+‎ㅤ╰   format  lpmㅤ& ㅤlpfp  ⊆⊇
+ !mesen.      ${jumlah}     ₍   ${modeLower}.  ₎    𝑜𝑓
+
+.ᚖ⃘ᚖ nama list : ${nama}
+.ᚖ⃘ᚖ nomor wa : ${nomor}
+.ᚖ⃘ᚖ sebar hari : ${calcState.hari} hari
+.ᚖ⃘ᚖ sebar sesi : ${calcState.sesi}x
+.ᚖ⃘ᚖ tipe waktu : ${tipeWaktuText}
+.ᚖ⃘ᚖ fee tambahan : ${feeTambahanText}
+.ᚖ⃘ᚖ tanggal : ${tanggal}
+.ᚖ⃘ᚖ waktu mulai : ${mulai}
+.ᚖ⃘ᚖ jenis ss : ${jenisSs}
+.ᚖ⃘ᚖ sesi sebar : 
+${sesiLines.join('\n')}
+
+₍   ${formattedTotal}  ₎
+
+‎ㅤ  𝖼.  jangan   pay  dulu   “
+ ±  *tunggu jawaban admin ya*  ᠃ᚖ⃘ᚖ
+‎ㅤⓘ  kirim bukti ft mu dengan jelas`;
+            }
+        }
+
+        function copyGeneratedFormat() {
+            const outputEl = document.getElementById('format-output');
+            if (!outputEl) return;
+            outputEl.select();
+            outputEl.setSelectionRange(0, 99999);
+            document.execCommand('copy');
+
+            const feedback = document.getElementById('copy-feedback');
+            if (feedback) {
+                feedback.classList.remove('hidden');
+                setTimeout(() => feedback.classList.add('hidden'), 2000);
+            }
+        }
+
+        function sendGeneratedFormatWA() {
+            const outputEl = document.getElementById('format-output');
+            if (!outputEl) return;
+            const waNumber = "6285167971251";
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(outputEl.value)}`, "_blank");
+        }
+
         function toggleMobileMenu() {
             const drawer = document.getElementById('mobile-drawer');
             const icon = document.getElementById('hamburger-icon');
+            if (!drawer || !icon) return;
             if (drawer.classList.contains('hidden')) {
                 drawer.classList.remove('hidden');
                 icon.classList.remove('fa-bars');
@@ -533,18 +1249,16 @@
         }
 
         function orderViaWA(item, type, price = '') {
-            let waNumber = "6285167971251"; // Nomor utama untuk Nokos, Hiring
-            if (type === 'Jaseb LPM' || type === 'Jaseb LPFP' || type === 'Editing' || type === 'Wording' || type === 'Setup Acc') {
-                waNumber = "6285167971251"; // Nomor kasir baru
-            }
-
+            const waNumber = "6285167971251";
             let textTemplate = "";
 
             if (type === 'Jaseb LPM' || type === 'Jaseb LPFP') {
-                // Format baru Jaseb LPM & LPFP dengan item otomatis terisi
-                textTemplate = `🧸:ㅤpermisiㅤmin,ㅤmesenㅤdong
+                const parts = item.split(' ');
+                const qty = parts[0] || '10';
+                const kind = (parts[1] || 'lpm').toLowerCase();
+                textTemplate = `📝:ㅤpermisiㅤmin,ㅤmesenㅤdong
 ‎ㅤ╰   format  lpmㅤ& ㅤlpfp  ⊆⊇
- !mesen.      item     ₍   ${item}  ₎    𝑜𝑓
+ !mesen.      ${qty}     ₍   ${kind}.  ₎    𝑜𝑓
 
 .ᚖ⃘ᚖ nama list : 
 .ᚖ⃘ᚖ nomor wa : 
@@ -557,17 +1271,14 @@
 .ᚖ⃘ᚖ jenis ss : 
 .ᚖ⃘ᚖ sesi sebar : 
 > sesi 1 › 09.00 - 23.00
-> sesi 1 › 09.00 - 23.00
-> sesi 1 › 09.00 - 23.00
 tambah kalau lebih dari 1
 
 ‎ㅤ  𝖼.  jangan   pay  dulu   “
  ±  *tunggu jawaban admin ya*  ᠃ᚖ⃘ᚖ
 ‎ㅤⓘ  kirim bukti ft mu dengan jelas`;
             } else if (type === 'Editing' || type === 'Wording' || type === 'Setup Acc') {
-                // Format baru Editing & Wording dengan item serta harga otomatis terisi
-                const formattedPrice = price ? price.toLowerCase() : 'rp00.000';
-                textTemplate = `🧸:ㅤpermisiㅤmin,ㅤmesenㅤdong
+                const formattedPrice = price ? price.toLowerCase() : 'rp0.000';
+                textTemplate = `📝:ㅤpermisiㅤmin,ㅤmesenㅤdong
 ‎ㅤ╰   format  editingㅤ& ㅤwording  ⊆⊇
  !mesen.      nama     ₍   ${item}  ₎    𝑜𝑓
 
@@ -588,20 +1299,18 @@ tambah kalau lebih dari 1
 ‎ㅤ  𝖼.  jangan   pay  dulu   “
  ±  *tunggu jawaban admin ya*  ᠃ᚖ⃘ᚖ
 ‎ㅤⓘ  kirim bukti ft mu dengan jelas`;
-            } else if (type === 'Lainnya' || type === 'Nokos' || type === 'Sewa Bot' || type === 'Apprem') {
+            } else {
                 textTemplate = `Misi min, mau mesen *${item}* ada min?`;
             }
 
-            const encodedText = encodeURIComponent(textTemplate);
-            window.open(`https://wa.me/${waNumber}?text=${encodedText}`, "_blank");
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(textTemplate)}`, "_blank");
         }
 
         function applyTeam(divisi) {
             const waNumber = "6285167971251";
             const textTemplate = `Misi, saya *muse+nama* niat jadi team *${divisi}*
 > n, isi dan pilih divisi jika ingin pesan mu di jawab.`;
-            const encodedText = encodeURIComponent(textTemplate);
-            window.open(`https://wa.me/${waNumber}?text=${encodedText}`, "_blank");
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(textTemplate)}`, "_blank");
         }
 
         function askAdmin() {
@@ -609,6 +1318,13 @@ tambah kalau lebih dari 1
         }
 
         document.addEventListener("DOMContentLoaded", () => {
+            const tglInput = document.getElementById('calc-tanggal');
+            if (tglInput && !tglInput.value) {
+                tglInput.value = getTodayFormatted();
+            }
+            renderSesiInputs();
+            updateFormatCalculator();
+
             const renderCard = (title, price, onclickAction, note = '') => `
                 <div onclick="${onclickAction}" class="bg-white/90 backdrop-blur-sm p-3.5 rounded-2xl border border-slate-200/80 card-hover flex justify-between items-center cursor-pointer group shadow-sm">
                     <div class="pr-2">
@@ -630,17 +1346,11 @@ tambah kalau lebih dari 1
 
             // 1. JASEB LPM
             const lpmPrices = {50:80, 100:130, 150:180, 200:230, 250:280, 300:330, 350:380, 400:430, 450:480, 500:530, 550:580, 600:630, 650:680, 700:730, 750:780, 800:830, 850:880, 900:930, 950:980, 1000:1030};
-            document.getElementById('grid-lpm').innerHTML = Object.entries(lpmPrices).map(([num, price]) => {
-                const formattedPrice = `Rp${price.toLocaleString('id-ID')}`;
-                return renderCard(`${num} LPM`, formattedPrice, `orderViaWA('${num} LPM', 'Jaseb LPM', '${formattedPrice}')`);
-            }).join('');
+            document.getElementById('grid-lpm').innerHTML = Object.entries(lpmPrices).map(([num, price]) => renderCard(`${num} LPM`, `Rp${price.toLocaleString('id-ID')}`, `orderViaWA('${num} LPM', 'Jaseb LPM')`)).join('');
 
             // 2. JASEB LPFP
             const lpfpPrices = {50:100, 100:200, 150:350, 200:400, 250:500, 300:600, 350:700, 400:800, 450:900, 500:1000, 550:1100, 600:1200, 650:1300, 700:1400, 750:1500, 800:1600, 850:1700, 900:1800, 950:1900, 1000:2000};
-            document.getElementById('grid-lpfp').innerHTML = Object.entries(lpfpPrices).map(([num, price]) => {
-                const formattedPrice = `Rp${price.toLocaleString('id-ID')}`;
-                return renderCard(`${num} LPFP`, formattedPrice, `orderViaWA('${num} LPFP', 'Jaseb LPFP', '${formattedPrice}')`);
-            }).join('');
+            document.getElementById('grid-lpfp').innerHTML = Object.entries(lpfpPrices).map(([num, price]) => renderCard(`${num} LPFP`, `Rp${price.toLocaleString('id-ID')}`, `orderViaWA('${num} LPFP', 'Jaseb LPFP')`)).join('');
 
             // 3. EDITING
             const renderGroupedCards = (groups) => {
@@ -792,7 +1502,7 @@ tambah kalau lebih dari 1
                 {n: "NOKOS TOKOPEDIA", p: "Rp2.500"},
                 {n: "NOKOS GOJEK", p: "Rp2.300"}
             ];
-            document.getElementById('grid-nokos').innerHTML = nokosData.map(i => renderCard(i.n, i.p, `orderViaWA('${i.n}', 'Nokos', '${i.p}')`)).join('');
+            document.getElementById('grid-nokos').innerHTML = nokosData.map(i => renderCard(i.n, i.p, `orderViaWA('${i.n}', 'Nokos')`)).join('');
 
             // 7. SEWA BOT
             const sewaBotReguler = [
@@ -803,7 +1513,7 @@ tambah kalau lebih dari 1
                 {n: "6 BULAN", p: "Rp18.000"},
                 {n: "PERMANEN", p: "Rp25.000"}
             ];
-            document.getElementById('grid-sewabot-reguler').innerHTML = sewaBotReguler.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot', '${i.p}')`)).join('');
+            document.getElementById('grid-sewabot-reguler').innerHTML = sewaBotReguler.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot')`)).join('');
 
             const sewaBotPrem = [
                 {n: "1 HARI + PREM", p: "Rp1.500"},
@@ -813,7 +1523,7 @@ tambah kalau lebih dari 1
                 {n: "6 BULAN + PREM", p: "Rp21.000"},
                 {n: "PERMANEN + PREM", p: "Rp28.000"}
             ];
-            document.getElementById('grid-sewabot-prem').innerHTML = sewaBotPrem.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot', '${i.p}')`)).join('');
+            document.getElementById('grid-sewabot-prem').innerHTML = sewaBotPrem.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot')`)).join('');
 
             // 8. APPREM
             const appremGroups = [
@@ -851,7 +1561,7 @@ tambah kalau lebih dari 1
             appremGroups.forEach(g => {
                 appremHtml += renderSubHeader(g.header);
                 g.items.forEach(i => {
-                    appremHtml += renderCard(i.n, i.p, `orderViaWA('${g.header} — ${i.n}', 'Apprem', '${i.p}')`);
+                    appremHtml += renderCard(i.n, i.p, `orderViaWA('${g.header} — ${i.n}', 'Apprem')`);
                 });
             });
             document.getElementById('grid-apprem').innerHTML = appremHtml;
