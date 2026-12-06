@@ -972,7 +972,7 @@
         function sendEwsFormatWA() {
             const text = buildEwsFormatString();
             if (!text) return;
-            const waNumber = "6285167971251";
+            const waNumber = "6285137244030";
             const encodedText = encodeURIComponent(text);
             window.open(`https://wa.me/${waNumber}?text=${encodedText}`, "_blank");
         }
@@ -1229,7 +1229,7 @@ ${sesiLines.join('\n')}
         function sendGeneratedFormatWA() {
             const outputEl = document.getElementById('format-output');
             if (!outputEl) return;
-            const waNumber = "6285167971251";
+            const waNumber = "6285137244030";
             window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(outputEl.value)}`, "_blank");
         }
 
@@ -1249,7 +1249,8 @@ ${sesiLines.join('\n')}
         }
 
         function orderViaWA(item, type, price = '') {
-            const waNumber = "6285167971251";
+            const jasebWoredTypes = ['Jaseb LPM', 'Jaseb LPFP', 'Editing', 'Wording', 'Setup Acc'];
+            const waNumber = jasebWoredTypes.includes(type) ? "6285137244030" : "6285167971251";
             let textTemplate = "";
 
             if (type === 'Jaseb LPM' || type === 'Jaseb LPFP') {
