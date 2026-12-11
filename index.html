@@ -1510,19 +1510,29 @@ tambah kalau lebih dari 1
                 {n: "1 HARI", p: "Rp1.000"},
                 {n: "7 HARI", p: "Rp2.000"},
                 {n: "1 BULAN", p: "Rp5.000"},
-                {n: "3 BULAN", p: "Rp12.000"},
-                {n: "6 BULAN", p: "Rp18.000"},
-                {n: "PERMANEN", p: "Rp25.000"}
+                {n: "3 BULAN", p: "Rp7.000"},
+                {n: "6 BULAN", p: "Rp12.000"},
+                {n: "PERMANEN", p: "Rp15.000"}
             ];
             document.getElementById('grid-sewabot-reguler').innerHTML = sewaBotReguler.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot')`)).join('');
 
-            const sewaBotPrem = [
-                {n: "1 HARI + PREM", p: "Rp1.500"},
-                {n: "7 HARI + PREM", p: "Rp3.000"},
+            const sewaBotPremUser = [
+                {n: "1 HARI + PREM", p: "Rp2.000"},
+                {n: "7 HARI + PREM", p: "Rp5.000"},
                 {n: "1 BULAN + PREM", p: "Rp7.000"},
+                {n: "3 BULAN + PREM", p: "Rp10.000"},
+                {n: "6 BULAN + PREM", p: "Rp15.000"},
+                {n: "PERMANEN + PREM", p: "Rp20.000"}
+            ];
+            document.getElementById('grid-sewabot-prem').innerHTML = sewaBotPrem.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot')`)).join('');
+
+                        const sewaBotPremGroup = [
+                {n: "1 HARI + PREM", p: "Rp3.000"},
+                {n: "7 HARI + PREM", p: "Rp7.000"},
+                {n: "1 BULAN + PREM", p: "Rp10.000"},
                 {n: "3 BULAN + PREM", p: "Rp15.000"},
-                {n: "6 BULAN + PREM", p: "Rp21.000"},
-                {n: "PERMANEN + PREM", p: "Rp28.000"}
+                {n: "6 BULAN + PREM", p: "Rp20.000"},
+                {n: "PERMANEN + PREM", p: "Rp22.000"}
             ];
             document.getElementById('grid-sewabot-prem').innerHTML = sewaBotPrem.map(i => renderCard(i.n, i.p, `orderViaWA('Sewa Bot ${i.n}', 'Sewa Bot')`)).join('');
 
